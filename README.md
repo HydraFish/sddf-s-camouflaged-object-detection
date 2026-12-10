@@ -20,18 +20,18 @@ AP adalah metrik deteksi LVIS, berbeda dari akurasi label top-1. Notebook membah
 ## Isi repo
 
 ```text
-SDDF.ipynb                Notebook evaluasi dan analisis
-scripts/prepare.py        Persiapan opsional lingkungan, bobot, dan data uji
-figures/contoh_deteksi.jpg  Contoh visual kualitatif
-requirements-notebook.txt Dependensi pembaca notebook
-.gitignore                Pengecualian data dan artefak besar
+sddf-s-ovcod-d-evaluation.ipynb     Notebook evaluasi dan analisis
+scripts/prepare.py                  Persiapan opsional lingkungan, bobot, dan data uji
+figures/contoh_deteksi.jpg          Contoh visual kualitatif
+requirements-notebook.txt           Dependensi pembaca notebook
+.gitignore                          Pengecualian data dan artefak besar
 ```
 
 ## Membaca notebook
 
 ```bash
 python -m pip install -r requirements-notebook.txt
-jupyter notebook SDDF.ipynb
+jupyter notebook sddf-s-ovcod-d-evaluation.ipynb
 ```
 
 Bagian hasil dapat dibaca tanpa GPU. Tabel benchmark berasal dari eksperimen Kaggle yang sudah selesai. Sakelar komputasi ulang di bagian akhir notebook nonaktif secara default; membuka notebook **tidak menghitung ulang AP**.
