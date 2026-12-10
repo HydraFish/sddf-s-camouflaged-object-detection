@@ -1,49 +1,49 @@
-# Reproduksi SDDF-S pada OVCOD-D
+# SDDF-S Reproduction on OVCOD-D
 
-Haydar Rafi’ Sultansyah · 24060124120023 · Informatika, Universitas Diponegoro
+Haydar Rafi’ Sultansyah · 24060124120023 · Informatics, Universitas Diponegoro
 
-Reproduksi evaluasi [SDDF, CVPR 2026](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_SDDF_Specificity-Driven_Dynamic_Focusing_for_Open-Vocabulary_Camouflaged_Object_Detection_CVPR_2026_paper.html) menggunakan checkpoint resmi [Zh1fen/SDDF](https://github.com/Zh1fen/SDDF) pada dataset [OVCOD-D](https://huggingface.co/datasets/Zhan1fen/OVCOD-D). Proyek ini **tidak melatih ulang model**.
+This repository reproduces the evaluation of [SDDF (CVPR 2026)](https://openaccess.thecvf.com/content/CVPR2026/html/Liang_SDDF_Specificity-Driven_Dynamic_Focusing_for_Open-Vocabulary_Camouflaged_Object_Detection_CVPR_2026_paper.html) on [OVCOD-D](https://huggingface.co/datasets/Zhan1fen/OVCOD-D) using the official checkpoint and implementation from [Zh1fen/SDDF](https://github.com/Zh1fen/SDDF). **The model was not retrained.**
 
-## Hasil utama
+## Main results
 
-| Pengukuran | Hasil |
+| Metric | Result |
 |---|---:|
-| Gambar test | 4.354 |
-| AP | 48,6 |
-| AP50 | 71,2 |
-| AP75 | 51,7 |
+| Test images | 4,354 |
+| AP | 48.6 |
+| AP50 | 71.2 |
+| AP75 | 51.7 |
 
-AP adalah metrik deteksi LVIS, berbeda dari akurasi label top-1. Notebook membahas audit 20 gambar tetap dan contoh visual. Contoh di bawah dipilih setelah inferensi dan **bukan** ukuran performa seluruh dataset.
+AP is an LVIS detection metric, not top-1 classification accuracy. The notebook also analyzes a fixed set of 20 images and presents qualitative examples. The example below was selected after inference and **does not** represent performance across the full dataset.
 
-![Gambar asli, ground truth, dan prediksi](figures/contoh_deteksi.jpg)
+![Original image, ground truth, and prediction](figures/contoh_deteksi.jpg)
 
-## Isi repo
+## Repository contents
 
 ```text
-sddf-s-ovcod-d-evaluation.ipynb     Notebook evaluasi dan analisis
-scripts/prepare.py                  Persiapan opsional lingkungan, bobot, dan data uji
-figures/contoh_deteksi.jpg          Contoh visual kualitatif
-requirements-notebook.txt           Dependensi pembaca notebook
-.gitignore                          Pengecualian data dan artefak besar
+sddf-s-ovcod-d-evaluation.ipynb  Evaluation and analysis notebook
+scripts/prepare.py             Optional preparation of the environment, weights, and test data
+figures/contoh_deteksi.jpg     Qualitative example
+requirements-notebook.txt      Dependencies for viewing the notebook
+.gitignore                     Excludes datasets and large artifacts
 ```
 
-## Membaca notebook
+## View the notebook
 
 ```bash
 python -m pip install -r requirements-notebook.txt
 jupyter notebook sddf-s-ovcod-d-evaluation.ipynb
 ```
 
-Bagian hasil dapat dibaca tanpa GPU. Tabel benchmark berasal dari eksperimen Kaggle yang sudah selesai. Sakelar komputasi ulang di bagian akhir notebook nonaktif secara default; membuka notebook **tidak menghitung ulang AP**.
+The saved results can be viewed without a GPU. The benchmark table comes from a completed Kaggle experiment. The recomputation switch near the end of the notebook is off by default; simply opening the notebook **does not rerun the AP evaluation**.
 
-## Reproduksi GPU
+## GPU reproduction
 
-Ikuti [petunjuk implementasi resmi](https://github.com/Zh1fen/SDDF) untuk GPU dan perintah evaluasi. `scripts/prepare.py` menyiapkan checkpoint dan test split pada direktori `SDDF_HOME`; skrip membutuhkan internet serta ruang disk yang cukup. Instalasi dari sesi bersih belum diuji ulang untuk paket ini, sehingga hasil pada perangkat lain perlu diverifikasi.
+Follow the [official implementation instructions](https://github.com/Zh1fen/SDDF) for GPU setup and evaluation commands. `scripts/prepare.py` prepares the checkpoint and test split under `SDDF_HOME`; it requires an internet connection and sufficient disk space. A clean-session installation of this repository package has not been retested, so results on another machine should be verified.
 
-## Dataset dan bobot
+## Dataset and weights
 
-**Dataset tidak perlu dimasukkan ke GitHub.** Unduh OVCOD-D dari [sumber resmi](https://huggingface.co/datasets/Zhan1fen/OVCOD-D) dan checkpoint SDDF-S dari [halaman model resmi](https://huggingface.co/Zhan1fen/SDDF). Dataset, checkpoint, log, dan keluaran besar tidak disertakan dalam repo. Periksa lisensi sumber masing-masing sebelum mendistribusikan ulang.
+**The dataset does not need to be uploaded to GitHub.** Download OVCOD-D from the [official dataset page](https://huggingface.co/datasets/Zhan1fen/OVCOD-D) and the SDDF-S checkpoint from the [official model page](https://huggingface.co/Zhan1fen/SDDF). The dataset, checkpoint, logs, and large outputs are not included in this repository. Check the respective source licenses before redistributing them.
 
-## Batasan dan atribusi
+## Limitations and attribution
 
-Benchmark 4.354 gambar, audit 20 gambar, serta contoh visual memiliki tujuan dan protokol berbeda. Contoh yang dipilih tidak merepresentasikan akurasi umum. Kode resmi dan checkpoint milik penulis SDDF. Sitasi: Liang dkk., *Specificity-Driven Dynamic Focusing for Open-Vocabulary Camouflaged Object Detection*, CVPR 2026.
+The 4,354-image benchmark, 20-image audit, and selected visual examples serve different purposes and follow different protocols. Selected examples do not indicate overall accuracy. The original code and checkpoint belong to the SDDF authors. Citation: Liang et al., *Specificity-Driven Dynamic Focusing for Open-Vocabulary Camouflaged Object Detection*, CVPR 2026.
