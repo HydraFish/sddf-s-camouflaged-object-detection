@@ -1,0 +1,12 @@
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.env
+.venv/
+data/
+models/
+outputs/
+*.pth
+*.pt
+*.mp4
+*.log
